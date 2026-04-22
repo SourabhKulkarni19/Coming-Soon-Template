@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sourabh Kulkarni — Coming Soon</title>
+  <meta name="description" content="Something amazing is in the works. Sourabh Kulkarni — Coming Soon.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0b0b0f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Animated background orbs (mimicking the photo's warm glow) ── */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      animation: float 8s ease-in-out infinite alternate;
+    }
+
+    .orb-orange {
+      width: 520px;
+      height: 380px;
+      background: radial-gradient(circle, #ff5500cc, #ff330055);
+      bottom: -80px;
+      left: 5%;
+      animation-delay: 0s;
+    }
+
+    .orb-blue {
+      width: 420px;
+      height: 320px;
+      background: radial-gradient(circle, #1155ffaa, #0022aa44);
+      top: -60px;
+      right: 8%;
+      animation-delay: -3s;
+    }
+
+    .orb-mid {
+      width: 300px;
+      height: 200px;
+      background: radial-gradient(circle, #cc330066, transparent);
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-delay: -5s;
+    }
+
+    @keyframes float {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(20px, -15px) scale(1.05); }
+      100% { transform: translate(-10px, 10px) scale(0.97); }
+    }
+
+    /* ── Glass card ── */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 92%;
+      max-width: 920px;
+      min-height: 460px;
+      border-radius: 22px;
+      background: rgba(15, 15, 20, 0.70);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 0 0 1px rgba(255, 100, 0, 0.08),
+        0 30px 80px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255,255,255,0.07);
+      padding: 48px 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: cardIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── Logo / Name top-left ── */
+    .brand {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ff6a00;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+
+    /* ── Main content ── */
+    .main-content {
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      padding: 10px 0 20px;
+    }
+
+    /* ── Heading ── */
+    .heading {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .heading .accent {
+      color: #ff6a00;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      width: 55%;
+      min-width: 240px;
+      animation: fadeUp 0.8s 0.35s ease both;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.10);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #0044ff, #ff6a00);
+      transition: width 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-label {
+      margin-top: 7px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 1px;
+    }
+
+    /* ── Tagline ── */
+    .tagline {
+      margin-top: 26px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.3px;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .tagline strong {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+
+    /* ── Email form ── */
+    .form-row {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      animation: fadeUp 0.8s 0.55s ease both;
+    }
+
+    .email-input {
+      padding: 13px 20px;
+      width: 270px;
+      border-radius: 30px 0 0 30px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: none;
+      outline: none;
+      background: rgba(0, 0, 0, 0.55);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.3px;
+      transition: border-color 0.25s;
+    }
+
+    .email-input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .email-input:focus {
+      border-color: rgba(255, 106, 0, 0.5);
+    }
+
+    .submit-btn {
+      padding: 13px 24px;
+      border-radius: 0 30px 30px 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      transition: background 0.25s, border-color 0.25s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn:hover {
+      background: #ff6a00;
+      border-color: #ff6a00;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ── Toast notification ── */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(20, 20, 25, 0.95);
+      border: 1px solid rgba(255, 106, 0, 0.4);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      border-color: rgba(255, 50, 50, 0.5);
+    }
+
+    /* ── Bottom area: social icons ── */
+    .card-footer {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 22px;
+      animation: fadeUp 0.8s 0.65s ease both;
+    }
+
+    .social-link {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.3rem;
+      text-decoration: none;
+      transition: color 0.25s, transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-link:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .social-link:hover .fa-linkedin {
+      color: #0a66c2;
+    }
+
+    .social-link:hover .fa-envelope {
+      color: #ff6a00;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .card {
+        padding: 32px 24px 28px;
+        min-height: auto;
+      }
+      .heading {
+        letter-spacing: 5px;
+      }
+      .progress-wrap {
+        width: 80%;
+      }
+      .email-input {
+        width: 190px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-orange"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-mid"></div>
+  </div>
+
+  <!-- Glass card -->
+  <div class="card" role="main">
+
+    <!-- Brand / Name -->
+    <div class="brand" aria-label="Sourabh Kulkarni">Sourabh Kulkarni</div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+      <h1 class="heading">COMING S<span class="accent">OO</span>N</h1>
+
+      <!-- Progress bar -->
+      <div class="progress-wrap" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label" id="progressLabel">75 %</div>
+      </div>
+
+      <!-- Tagline -->
+      <p class="tagline">
+        It's going to be amazing!<br>
+        <strong>Sign up</strong> to find out when it's ready.
+      </p>
+
+      <!-- Email form -->
+      <div class="form-row">
+        <input
+          class="email-input"
+          type="email"
+          id="emailInput"
+          placeholder="Your Email Address"
+          autocomplete="email"
+          aria-label="Your email address"
+        >
+        <button class="submit-btn" id="signupBtn" onclick="submitEmail()">Sign Up!</button>
+      </div>
+
+    </div>
+
+    <!-- Social icons (bottom-left) -->
+    <div class="card-footer">
+      <a class="social-link" href="https://www.linkedin.com/in/sourabh-kulkarni19/" target="_blank" rel="noopener" aria-label="LinkedIn Profile">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+      <a class="social-link" href="mailto:developer.sourabhk@gmail.com" aria-label="Send Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script>
+    // Animate progress bar on load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('progressFill').style.width = '75%';
+      }, 400);
+    });
+
+    // Toast helper
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast' + (isError ? ' error' : '');
+      // Force reflow
+      void toast.offsetWidth;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    // Submit email
+    async function submitEmail() {
+      const emailInput = document.getElementById('emailInput');
+      const btn = document.getElementById('signupBtn');
+      const email = emailInput.value.trim();
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('⚠️ Please enter a valid email address.', true);
+        emailInput.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch('/api/notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+
+        if (res.ok) {
+          showToast('✅ You\'re on the list! We\'ll notify you.');
+          emailInput.value = '';
+        } else {
+          const data = await res.json().catch(() => ({}));
+          showToast('❌ ' + (data.error || 'Something went wrong. Try again.'), true);
+        }
+      } catch {
+        showToast('❌ Could not reach the server. Try again later.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign Up!';
+      }
+    }
+
+    // Allow Enter key in email input
+    document.getElementById('emailInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitEmail();
+    });
+  </script>
+
+</body>
+</html>

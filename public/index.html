@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sourabh Kulkarni — Coming Soon</title>
+  <meta name="description" content="Something amazing is in the works. Sourabh Kulkarni — Coming Soon.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Outfit:wght@800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0b0b0f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Animated background orbs ── */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      animation: float 8s ease-in-out infinite alternate;
+    }
+
+    .orb-orange {
+      width: 520px;
+      height: 380px;
+      background: radial-gradient(circle, #ff5500cc, #ff330055);
+      bottom: -80px;
+      left: 5%;
+    }
+
+    .orb-blue {
+      width: 420px;
+      height: 320px;
+      background: radial-gradient(circle, #1155ffaa, #0022aa44);
+      top: -60px;
+      right: 8%;
+      animation-delay: -3s;
+    }
+
+    @keyframes float {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(20px, -15px) scale(1.05); }
+      100% { transform: translate(-10px, 10px) scale(0.97); }
+    }
+
+    /* ── Glass card ── */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 92%;
+      max-width: 920px;
+      border-radius: 26px;
+      background: rgba(15, 15, 20, 0.75);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 70px 50px 50px;
+      display: flex;
+      flex-direction: column;
+      animation: cardIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── Logo / Name (NEW ATTRACTIVE FONT) ── */
+    .brand {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #ff6a00;
+      letter-spacing: 4px; /* More spaced out and bold */
+      text-transform: uppercase;
+      position: absolute;
+      top: 40px;
+      left: 50px;
+      background: linear-gradient(135deg, #ff6a00, #ff9d5c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 20px rgba(255, 106, 0, 0.2);
+    }
+
+    /* ── Main content ── */
+    .main-content {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .heading {
+      font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 30px;
+    }
+
+    .heading .accent {
+      color: #ff6a00;
+      -webkit-text-fill-color: initial; /* Ensure heading accent stays original orange */
+    }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      width: 50%;
+      min-width: 260px;
+      margin: 0 auto;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.10);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0044ff, #ff6a00);
+      transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-label {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ── Form Styling ── */
+    .form-container {
+      margin-top: 40px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .input-field {
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .input-field:focus {
+      border-color: #ff6a00;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: none;
+      background: #ff6a00;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .submit-btn:hover {
+      background: #ff8533;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 106, 0, 0.3);
+    }
+
+    .submit-btn:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+
+    .tagline {
+      margin-top: 25px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ── Social Footer ── */
+    .social-footer {
+      margin-top: 50px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .social-link {
+        color: rgba(255,255,255,0.6);
+        font-size: 1.4rem;
+        transition: 0.3s;
+    }
+
+    .social-link:hover {
+        color: white;
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1a1a1a;
+      border: 1px solid #ff6a00;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 10px;
+      transition: 0.5s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .input-group { grid-template-columns: 1fr; }
+      .full-width { grid-column: span 1; }
+      .brand { left: 50%; transform: translateX(-50%); top: 30px; width: 100%; text-align: center; }
+      .card { padding-top: 80px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-orange"></div>
+    <div class="orb orb-blue"></div>
+  </div>
+
+  <div class="card">
+    <div class="brand">Sourabh Kulkarni</div>
+
+    <div class="main-content">
+      <h1 class="heading">COMING S<span class="accent">OO</span>N</h1>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label">75% Complete</div>
+      </div>
+
+      <p class="tagline">Be the first to know when we launch.</p>
+
+      <div class="form-container">
+        <div class="input-group">
+          <input type="text" id="firstName" class="input-field" placeholder="First Name">
+          <input type="text" id="lastName" class="input-field" placeholder="Last Name">
+          <input type="email" id="email" class="input-field full-width" placeholder="Email Address">
+        </div>
+        <button class="submit-btn" id="signupBtn" onclick="submitForm()">Sign Up Now</button>
+      </div>
+
+      <div class="social-footer">
+        <a href="https://www.linkedin.com/in/sourabh-kulkarni19/" target="_blank" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="mailto:developer.sourabhk@gmail.com" class="social-link"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.onload = () => {
+      setTimeout(() => document.getElementById('progressFill').style.width = '75%', 500);
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    async function submitForm() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const btn = document.getElementById('signupBtn');
+
+      if (!firstName || !lastName || !email) return showToast('Please fill all fields');
+      
+      btn.disabled = true;
+      btn.innerText = 'Sending...';
+
+      try {
+        const res = await fetch('/api/notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ firstName, lastName, email })
+        });
+
+        if (res.ok) {
+          showToast('Success! Welcome aboard.');
+          document.getElementById('firstName').value = '';
+          document.getElementById('lastName').value = '';
+          document.getElementById('email').value = '';
+        } else {
+          showToast('Server error. Try again.');
+        }
+      } catch (e) {
+        showToast('Connection error.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Sign Up Now';
+      }
+    }
+  </script>
+</body>
+</html>
